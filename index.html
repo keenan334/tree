@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update your Christmas tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, calm, hand-holding. IDEA a Christmas card on the mantel at night. PICTURE a lit tree in falling snow.
+   COLOUR midnight blue night, evergreen, berry red buttons, gold star, cream card. TYPE festive title, rounded body.
+   LAYOUT tree scene on one side, one card with three big steps on the other; stacks on narrow screens. */
+:root{--night:#0b1d3a;--night2:#16335e;--pine:#1f6b45;--pine2:#2f8a5a;--berry:#c8102e;--berry2:#a50d25;--gold:#f2c14e;
+  --card:#fffaf0;--ink:#2a2118;--soft:#6b5e4f;--line:#eadfca;--ok:#1f7a45;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--night)}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:18px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 80% at 30% 100%,var(--night2),var(--night) 65%) fixed;}
+body.photo{background:linear-gradient(rgba(8,18,38,.55),rgba(8,18,38,.75)),var(--photo) center/cover fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;min-height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  align-items:center;gap:clamp(16px,4vw,56px);max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.scene{max-width:300px;margin:0 auto}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+
+<style>
+.scene{position:relative}
+.scene svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+.starglow{animation:glow 3s ease-in-out infinite;transform-origin:200px 52px}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.95;transform:scale(1.15)}}
+</style>
+<div class="scene" aria-hidden="true">
+<svg viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#17583a"/><stop offset=".55" stop-color="#2f8a5a"/><stop offset="1" stop-color="#1a5f3d"/></linearGradient>
+    <radialGradient id="sg"><stop offset="0" stop-color="#fff6c8"/><stop offset=".4" stop-color="#f2c14e" stop-opacity=".7"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+    <linearGradient id="trunk" x1="0" x2="1"><stop offset="0" stop-color="#4a2e1c"/><stop offset="1" stop-color="#6e4428"/></linearGradient>
+  </defs>
+  <ellipse cx="200" cy="492" rx="170" ry="18" fill="#ffffff" opacity=".18"/>
+  <rect x="180" y="420" width="40" height="62" rx="4" fill="url(#trunk)"/>
+  <path d="M200 70 L300 200 H255 L340 320 H285 L375 440 H25 L115 320 H60 L145 200 H100 Z" fill="url(#g1)"/>
+  <path d="M200 70 L300 200 H255 L340 320 H285 L375 440 H200 Z" fill="#000" opacity=".12"/>
+  <path d="M118 196 Q205 236 286 190 M78 316 Q205 366 326 312 M44 432 Q200 488 360 428" fill="none" stroke="#f2c14e" stroke-width="3" opacity=".75"/>
+  <g id="bulbs"></g>
+  <circle class="starglow" cx="200" cy="52" r="46" fill="url(#sg)"/>
+  <path d="M200 22 L209 44 L233 45 L214 60 L221 83 L200 70 L179 83 L186 60 L167 45 L191 44 Z" fill="#f2c14e" stroke="#fff3c4" stroke-width="2"/>
+  <g transform="translate(70 440)"><rect width="62" height="46" rx="4" fill="#c8102e"/><rect x="26" width="10" height="46" fill="#f2c14e"/><rect y="-8" width="62" height="12" rx="3" fill="#a50d25"/></g>
+  <g transform="translate(262 452)"><rect width="74" height="34" rx="4" fill="#2f6fb5"/><rect x="32" width="10" height="34" fill="#fffaf0"/><rect y="-8" width="74" height="12" rx="3" fill="#24578f"/></g>
+</svg>
+</div>
+
+<style>
+.card{background:var(--card);border-radius:22px;padding:clamp(22px,3.5vw,40px);box-shadow:0 24px 60px rgba(0,0,0,.4);border:3px solid #f6ead0}
+h1{font:700 clamp(36px,5vw,52px)/1.05 "Mountains of Christmas",Georgia,serif;color:var(--berry);margin:0 0 6px;text-wrap:balance}
+.lead{margin:0 0 22px;color:var(--soft);font-size:19px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;padding:16px;border-radius:16px;background:#fff;border:2px solid var(--line)}
+.step.done{border-color:#bfe3cb;background:#f4fbf6}
+.num{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;background:var(--pine)}
+.step.done .num{background:var(--ok);font-size:0}.step.done .num::after{content:"\2713";font-size:28px}
+.step h2{margin:2px 0 4px;font-size:21px;line-height:1.25}
+.step p{margin:0;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 26px;border-radius:14px;border:0;
+  font:800 20px Nunito,system-ui,sans-serif;cursor:pointer;margin-top:12px;transition:transform .1s,background .2s}
+.btn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.btn:active{transform:translateY(1px)}
+.btn.green{background:var(--pine);color:#fff}.btn.green:hover{background:var(--pine2)}
+.btn.red{background:var(--berry);color:#fff;width:100%;font-size:23px;min-height:66px}.btn.red:hover{background:var(--berry2)}
+.btn:disabled{background:#cfc6b6;color:#fff;cursor:not-allowed}
+.file{margin-top:10px;font-weight:700;color:var(--ok);overflow-wrap:anywhere}
+.hint{font-size:16px;margin-top:10px!important}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+</style>
+<main class="card" id="card">
+  <h1>Update your Christmas tree</h1>
+  <p class="lead">Load a new light show onto your tree in three easy steps. It takes about a minute.</p>
+
+  <div id="nobrowser" hidden style="background:#fdecea;border:2px solid #f3b8b2;border-radius:16px;padding:18px;margin-bottom:16px">
+    <h2 style="margin:0 0 6px;font-size:21px;color:var(--bad)">Please open this page in Google Chrome or Microsoft Edge</h2>
+    <p style="margin:0">This page needs to talk to your tree through the USB cable, and only Chrome and Edge on a Windows or Mac computer can do that. Phones, tablets, Safari and Firefox can't.</p>
+  </div>
+
+  <ol class="steps" id="steps">
+    <li class="step" id="s1">
+      <div class="num">1</div>
+      <div><h2>Plug in your tree</h2>
+        <p>Connect the tree to this computer with a USB-C cable. The plug goes into the bottom of the tree. The lights stay off while it's plugged in, and that's normal.</p></div>
+    </li>
+    <li class="step" id="s2">
+      <div class="num">2</div>
+      <div><h2>Choose the update file</h2>
+        <p>This is the file we sent you. Its name ends in <b>.hex</b>.</p>
+        <label class="btn green" for="pick" id="pickBtn">Choose file</label>
+        <input type="file" id="pick" accept=".hex,.ihex,.txt">
+        <div class="file" id="fileName" aria-live="polite"></div></div>
+    </li>
+    <li class="step" id="s3">
+      <div class="num">3</div>
+      <div style="width:100%"><h2>Update the tree</h2>
+        <p>Click the red button. A small box will pop up: click <b>USB Serial</b> in the list, then click <b>Connect</b>.</p>
+        <button class="btn red" id="go" disabled>Update my tree</button></div>
+    </li>
+  </ol>
+
+<style>
+.status{margin-top:18px;padding:18px;border-radius:16px;background:#fff;border:2px solid var(--line)}
+.status h3{margin:0 0 10px;font-size:21px}
+.bar{height:22px;border-radius:11px;background:#efe6d3;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:11px;transition:width .25s;
+  background:repeating-linear-gradient(-45deg,var(--berry) 0 14px,#e8394f 14px 28px);background-size:40px 40px;animation:candy 1s linear infinite}
+@keyframes candy{to{background-position:40px 0}}
+.status.ok{background:#f1faf4;border-color:#bfe3cb}.status.ok h3{color:var(--ok)}
+.status.err{background:#fdf1ef;border-color:#f3c3bd}.status.err h3{color:var(--bad)}
+.status p{margin:8px 0 0}
+.again{background:none;border:2px solid var(--soft);color:var(--ink);min-height:48px;font-size:18px}
+</style>
+  <section class="status" id="status" hidden aria-live="polite">
+    <h3 id="stTitle"></h3>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <p id="stText"></p>
+    <button class="btn again" id="again" hidden>Try again</button>
+  </section>
+
+<style>
+details.maker{margin-top:22px;border-top:2px dashed var(--line);padding-top:12px;font-size:15px;color:var(--soft)}
+details.maker summary{cursor:pointer;font-weight:700}
+.mk{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+.mk label{display:flex;gap:6px;align-items:center}
+.mk select,.mk button{font:600 15px Nunito,system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer}
+#log{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#1d1a16;color:#e9e1cf;border-radius:12px;padding:12px;max-height:260px;overflow:auto;margin:0}
+.help{margin:16px 0 0;font-size:16px;color:var(--soft)}
+</style>
+  <p class="help" id="help" hidden></p>
+  <details class="maker">
+    <summary>For the tree maker</summary>
+    <div class="mk">
+      <label><input type="checkbox" id="allPorts"> Show all serial devices</label>
+      <label>Speed <select id="baud"><option value="230400">230400 (normal)</option><option value="57600">57600 (slow)</option><option value="460800">460800 (fast)</option></select></label>
+      <label><input type="checkbox" id="verify" checked> Check after writing</label>
+      <button id="info">Read chip info</button>
+      <button id="copy">Copy log</button>
+    </div>
+    <pre id="log"></pre>
+  </details>
+</main>
+</div>
+
+<script>
+/* ===== Settings for the tree maker ===== */
+const CONFIG = {
+  backgroundPhoto: "",          // e.g. "my-tree.jpg" (a file next to this page) - leave "" for the drawn tree
+  helpText: "",                 // e.g. "Need help? Email me at you@example.com"
+};
+</script>
+<script>
+// ===== UPDI core: SerialUPDI programming for tinyAVR 0/1/2-series and megaAVR 0-series =====
+// Protocol follows Microchip's UPDI spec as used by pymcuprog's SerialUPDI driver:
+// UART 8E2 on a single wire, every byte we send is echoed back, BREAK = long low (sent as 0x00 at 300 baud).
+
+const UPDI = {
+  SYNC: 0x55, ACK: 0x40,
+  LDS: 0x00, STS: 0x40, LD: 0x20, ST: 0x60, LDCS: 0x80, STCS: 0xC0, REPEAT: 0xA0, KEY: 0xE0,
+  PTR: 0x00, PTR_INC: 0x04, PTR_ADDRESS: 0x08,
+  ADDR16: 0x04, DATA8: 0x00, DATA16: 0x01,
+  KEY_KEY: 0x00, KEY_SIB: 0x04, KEY_64: 0x00, SIB_16: 0x01,
+  // control/status registers
+  CS_STATUSA: 0x00, CS_CTRLA: 0x02, CS_CTRLB: 0x03,
+  ASI_KEY_STATUS: 0x07, ASI_RESET_REQ: 0x08, ASI_SYS_STATUS: 0x0B,
+  CTRLA_IBDLY: 1 << 7, CTRLA_RSD: 1 << 3,
+  CTRLB_CCDETDIS: 1 << 3, CTRLB_UPDIDIS: 1 << 2,
+  KEYSTAT_CHIPERASE: 1 << 3, KEYSTAT_NVMPROG: 1 << 4,
+  SYS_LOCKSTATUS: 1 << 0, SYS_NVMPROG: 1 << 3,
+  RESET_SIGNATURE: 0x59,
+  KEY_NVMPROG: 'NVMProg ', KEY_CHIPERASE: 'NVMErase',
+};
+// NVM controller (version 0: tinyAVR 0/1/2, megaAVR 0)
+const NVM = { BASE: 0x1000, CTRLA: 0x1000, STATUS: 0x1002,
+  CMD_WP: 0x01, CMD_PBC: 0x04, CMD_CHER: 0x05,
+  ST_FBUSY: 0x01, ST_EEBUSY: 0x02, ST_WRERROR: 0x04 };
+const SIGROW = 0x1100;
+
+class UpdiError extends Error {
+  constructor(kind, msg) { super(msg); this.kind = kind; }
+}
+
+// --- Intel HEX -------------------------------------------------------------------------
+function parseIntelHex(text) {
+  const data = new Map(); let base = 0; let maxAddr = -1; let sawEof = false;
+  const lines = text.split(/\r?\n/);
+  for (let ln = 0; ln < lines.length; ln++) {
+    const line = lines[ln].trim();
+    if (!line) continue;
+    if (line[0] !== ':') throw new UpdiError('badfile', `Line ${ln + 1} does not start with ':'`);
+    const bytes = [];
+    for (let i = 1; i + 1 < line.length; i += 2) bytes.push(parseInt(line.substr(i, 2), 16));
+    if (bytes.some(Number.isNaN) || bytes.length < 5) throw new UpdiError('badfile', `Line ${ln + 1} is not valid hex`);
+    const len = bytes[0], addr = (bytes[1] << 8) | bytes[2], type = bytes[3];
+    if (bytes.length !== len + 5) throw new UpdiError('badfile', `Line ${ln + 1} has the wrong length`);
+    const sum = bytes.reduce((a, b) => a + b, 0) & 0xFF;
+    if (sum !== 0) throw new UpdiError('badfile', `Line ${ln + 1} has a bad checksum`);
+    if (type === 0x00) {
+      for (let i = 0; i < len; i++) { const a = base + addr + i; data.set(a, bytes[4 + i]); if (a > maxAddr) maxAddr = a; }
+    } else if (type === 0x01) { sawEof = true; break; }
+    else if (type === 0x02) base = ((bytes[4] << 8) | bytes[5]) << 4;
+    else if (type === 0x04) base = ((bytes[4] << 8) | bytes[5]) << 16;
+    // 03/05 (start address) are ignored
+  }
+  if (!sawEof) throw new UpdiError('badfile', 'The file is incomplete (no end-of-file record)');
+  if (maxAddr < 0) throw new UpdiError('badfile', 'The file contains no program data');
+  return { data, size: maxAddr + 1 };
+}
+
+// --- Physical layer: echo-aware send/receive over a byte link ---------------------------
+// link: { open(baud), close(), write(Uint8Array/array), read(n, timeoutMs) -> array, flush() }
+class UpdiProgrammer {
+  constructor(link, opts = {}) {
+    this.link = link; this.baud = opts.baud || 230400;
+    this.log = opts.log || (() => {});
+    this.dev = null;
+  }
+  async send(bytes) {
+    await this.link.write(bytes);
+    const echo = await this.link.read(bytes.length, 300 + bytes.length * 2);
+    if (echo.length !== bytes.length) throw new UpdiError('noecho', `Echo missing (${echo.length}/${bytes.length} bytes)`);
+  }
+  async receive(n, timeout = 500) {
+    const r = await this.link.read(n, timeout);
+    if (r.length !== n) throw new UpdiError('noresponse', `Chip did not answer (${r.length}/${n} bytes)`);
+    return r;
+  }
+  async ack(what) {
+    const r = await this.receive(1);
+    if (r[0] !== UPDI.ACK) throw new UpdiError('noack', `No ACK after ${what} (got 0x${r[0].toString(16)})`);
+  }
+  // instructions
+  async ldcs(reg) { await this.send([UPDI.SYNC, UPDI.LDCS | (reg & 0x0F)]); return (await this.receive(1))[0]; }
+  async stcs(reg, v) { await this.send([UPDI.SYNC, UPDI.STCS | (reg & 0x0F), v & 0xFF]); }
+  async lds8(a) { await this.send([UPDI.SYNC, UPDI.LDS | UPDI.ADDR16 | UPDI.DATA8, a & 0xFF, (a >> 8) & 0xFF]); return (await this.receive(1))[0]; }
+  async sts8(a, v) {
+    await this.send([UPDI.SYNC, UPDI.STS | UPDI.ADDR16 | UPDI.DATA8, a & 0xFF, (a >> 8) & 0xFF]); await this.ack('STS address');
+    await this.send([v & 0xFF]); await this.ack('STS data');
+  }
+  async stPtr(a) { await this.send([UPDI.SYNC, UPDI.ST | UPDI.PTR_ADDRESS | UPDI.ADDR16, a & 0xFF, (a >> 8) & 0xFF]); await this.ack('ST ptr'); }
+  async repeat(n) { if (n < 1 || n > 256) throw new Error('repeat range'); await this.send([UPDI.SYNC, UPDI.REPEAT, (n - 1) & 0xFF]); }
+  async ldPtrInc(n) { if (n > 1) await this.repeat(n); await this.send([UPDI.SYNC, UPDI.LD | UPDI.PTR_INC | UPDI.DATA8]); return this.receive(n, 500 + n * 2); }
+  async key(str) {
+    await this.send([UPDI.SYNC, UPDI.KEY | UPDI.KEY_KEY | UPDI.KEY_64]);
+    await this.send(Array.from(str).map(c => c.charCodeAt(0)).reverse());
+  }
+  async readSib() {
+    await this.send([UPDI.SYNC, UPDI.KEY | UPDI.KEY_SIB | UPDI.SIB_16]);
+    const r = await this.receive(16);
+    return String.fromCharCode(...r).replace(/[^\x20-\x7E]/g, '').trim();
+  }
+  async resetChip(apply) { await this.stcs(UPDI.ASI_RESET_REQ, apply ? UPDI.RESET_SIGNATURE : 0x00); }
+
+  // --- connect: break + datalink init, read chip identity ---
+  async breakAndOpen() {
+    try { await this.link.close(); } catch (e) {}
+    await this.link.open(300);
+    await this.link.write([0x00, 0x00]);           // two long lows = double BREAK
+    await this.link.read(2, 400);                  // discard the echo
+    await this.link.close();
+    await this.link.open(this.baud);
+  }
+  async initLink() {
+    await this.stcs(UPDI.CS_CTRLB, UPDI.CTRLB_CCDETDIS);
+    await this.stcs(UPDI.CS_CTRLA, UPDI.CTRLA_IBDLY);
+    const s = await this.ldcs(UPDI.CS_STATUSA);
+    if (!s) throw new UpdiError('noresponse', 'UPDI status read back 0');
+    return s;
+  }
+  async connect() {
+    this.log(`Opening port at ${this.baud} baud`);
+    await this.breakAndOpen();
+    let rev;
+    try { rev = await this.initLink(); }
+    catch (e) { this.log('First contact failed (' + e.message + '), sending BREAK again'); await this.breakAndOpen(); rev = await this.initLink(); }
+    this.log(`UPDI revision ${rev >> 4}`);
+    const sib = await this.readSib();
+    this.log(`Chip info block: "${sib}"`);
+    const family = sib.slice(0, 7);
+    const nvm = (sib.match(/P:(\d)/) || [])[1];
+    if (nvm !== '0' || !/^(tinyAVR|megaAVR)/.test(family))
+      throw new UpdiError('unsupported', `This chip (${sib}) is not a tinyAVR/megaAVR 0-series part`);
+    this.dev = { sib, family, flashBase: family === 'tinyAVR' ? 0x8000 : 0x4000 };
+    return this.dev;
+  }
+  async enterProgMode() {
+    let sys = await this.ldcs(UPDI.ASI_SYS_STATUS);
+    if (sys & UPDI.SYS_NVMPROG) { this.log('Already in programming mode'); return; }
+    if (sys & UPDI.SYS_LOCKSTATUS) {
+      this.log('Chip is locked - erasing it to unlock');
+      await this.key(UPDI.KEY_CHIPERASE);
+      if (!(await this.ldcs(UPDI.ASI_KEY_STATUS) & UPDI.KEYSTAT_CHIPERASE)) throw new UpdiError('locked', 'Chip-erase key was not accepted');
+      await this.resetChip(true); await this.resetChip(false);
+      await this.waitUnlocked(500);
+    }
+    await this.key(UPDI.KEY_NVMPROG);
+    const ks = await this.ldcs(UPDI.ASI_KEY_STATUS);
+    if (!(ks & UPDI.KEYSTAT_NVMPROG)) throw new UpdiError('progmode', 'Programming key was not accepted');
+    await this.resetChip(true); await this.resetChip(false);
+    await this.waitUnlocked(200);
+    sys = await this.ldcs(UPDI.ASI_SYS_STATUS);
+    if (!(sys & UPDI.SYS_NVMPROG)) throw new UpdiError('progmode', 'Chip did not enter programming mode');
+    this.log('In programming mode');
+  }
+  async waitUnlocked(ms) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) { if (!(await this.ldcs(UPDI.ASI_SYS_STATUS) & UPDI.SYS_LOCKSTATUS)) return; }
+    throw new UpdiError('locked', 'Chip stayed locked');
+  }
+  async readIdentity() {
+    const sig = [await this.lds8(SIGROW), await this.lds8(SIGROW + 1), await this.lds8(SIGROW + 2)];
+    if (sig[0] !== 0x1E) throw new UpdiError('unsupported', 'Unexpected signature ' + sig.map(h2).join(' '));
+    const kb = { 0x91: 2, 0x92: 4, 0x93: 8, 0x94: 16, 0x95: 32, 0x96: 48 }[sig[1]];
+    if (!kb) throw new UpdiError('unsupported', 'Unknown flash size code ' + h2(sig[1]));
+    Object.assign(this.dev, { signature: sig, flashSize: kb * 1024, pageSize: kb >= 32 ? 128 : 64,
+      name: CHIP_NAMES[sig.map(h2).join('')] || `${this.dev.family} with ${kb} KB flash` });
+    this.log(`Chip: ${this.dev.name} (signature ${sig.map(h2).join(' ')}), page ${this.dev.pageSize} bytes`);
+    return this.dev;
+  }
+  async waitNvmReady(ms = 5000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+      const s = await this.lds8(NVM.STATUS);
+      if (s & NVM.ST_WRERROR) throw new UpdiError('nvm', 'The chip reported a write error');
+      if (!(s & (NVM.ST_FBUSY | NVM.ST_EEBUSY))) return;
+    }
+    throw new UpdiError('nvm', 'The chip stayed busy');
+  }
+  async nvmCmd(c) { await this.sts8(NVM.CTRLA, c); }
+  async chipErase() { await this.waitNvmReady(); await this.nvmCmd(NVM.CMD_CHER); await this.waitNvmReady(10000); this.log('Flash erased'); }
+  async writePage(addr, bytes) {               // bytes.length = page size (even)
+    await this.waitNvmReady();
+    await this.nvmCmd(NVM.CMD_PBC);
+    await this.waitNvmReady();
+    await this.stPtr(addr);
+    await this.stcs(UPDI.CS_CTRLA, UPDI.CTRLA_IBDLY | UPDI.CTRLA_RSD);     // no ACKs while streaming the page
+    await this.repeat(bytes.length >> 1);
+    await this.send([UPDI.SYNC, UPDI.ST | UPDI.PTR_INC | UPDI.DATA16, ...bytes]);
+    await this.stcs(UPDI.CS_CTRLA, UPDI.CTRLA_IBDLY);
+    await this.nvmCmd(NVM.CMD_WP);
+    await this.waitNvmReady();
+  }
+  async readMem(addr, n) {
+    const out = [];
+    for (let o = 0; o < n; o += 256) { const c = Math.min(256, n - o); await this.stPtr(addr + o); out.push(...await this.ldPtrInc(c)); }
+    return out;
+  }
+  async leave() {
+    try { await this.resetChip(true); await this.resetChip(false); await this.stcs(UPDI.CS_CTRLB, UPDI.CTRLB_UPDIDIS | UPDI.CTRLB_CCDETDIS); }
+    catch (e) { this.log('Note: could not release the chip cleanly: ' + e.message); }
+  }
+
+  // --- the whole job ---
+  async program(hex, { verify = true, progress = () => {} } = {}) {
+    progress('connect', 0);
+    await this.connect();
+    await this.enterProgMode();
+    await this.readIdentity();
+    const { flashSize, pageSize, flashBase } = this.dev;
+    if (hex.size > flashSize) throw new UpdiError('toobig', `The file (${hex.size} bytes) is bigger than this chip's memory (${flashSize} bytes)`);
+    const pages = [];
+    for (let p = 0; p < hex.size; p += pageSize) {
+      const b = new Array(pageSize).fill(0xFF); let used = false;
+      for (let i = 0; i < pageSize; i++) { const v = hex.data.get(p + i); if (v !== undefined) { b[i] = v; used = true; } }
+      if (used) pages.push({ off: p, bytes: b });
+    }
+    this.log(`Writing ${pages.length} pages (${hex.size} bytes)`);
+    progress('erase', 0);
+    await this.chipErase();
+    for (let i = 0; i < pages.length; i++) {
+      await this.writePage(flashBase + pages[i].off, pages[i].bytes);
+      progress('write', (i + 1) / pages.length);
+    }
+    if (verify) {
+      for (let i = 0; i < pages.length; i++) {
+        const got = await this.readMem(flashBase + pages[i].off, pageSize);
+        for (let j = 0; j < pageSize; j++) if (got[j] !== pages[i].bytes[j])
+          throw new UpdiError('verify', `Check failed at address 0x${(pages[i].off + j).toString(16)}`);
+        progress('verify', (i + 1) / pages.length);
+      }
+      this.log('Verified OK');
+    }
+    await this.leave();
+    progress('done', 1);
+  }
+}
+const h2 = v => v.toString(16).toUpperCase().padStart(2, '0');
+const CHIP_NAMES = { '1E9421': 'ATtiny1616', '1E9521': 'ATtiny3216', '1E9321': 'ATtiny816' };
+
+if (typeof module !== 'undefined') module.exports = { UpdiProgrammer, parseIntelHex, UpdiError, UPDI, NVM };
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const logEl = $('log');
+const log = m => { const t = new Date().toLocaleTimeString(); logEl.textContent += `[${t}] ${m}\n`; logEl.scrollTop = logEl.scrollHeight; };
+
+if (CONFIG.backgroundPhoto) { document.body.style.setProperty('--photo', `url("${CONFIG.backgroundPhoto}")`); document.body.classList.add('photo'); }
+if (CONFIG.helpText) { $('help').textContent = CONFIG.helpText; $('help').hidden = false; }
+
+// twinkling RGB bulbs on the drawn tree
+{
+  const cols = ['#ff4d5e', '#4dd2ff', '#ffd84d', '#7dff8a', '#ff8af0', '#ffffff'];
+  const pts = [[200,110],[170,160],[232,168],[140,214],[205,222],[262,206],[120,262],[180,280],[245,272],[300,256],
+    [96,336],[160,350],[222,356],[288,338],[330,326],[70,404],[130,420],[190,428],[252,420],[312,410],[352,424]];
+  $('bulbs').innerHTML = pts.map(([x,y],i) => {
+    const c = cols[i % cols.length], d = (i * 0.37 % 2.4).toFixed(2);
+    return `<g class="bulb" style="animation-delay:-${d}s"><circle cx="${x}" cy="${y}" r="13" fill="${c}" opacity=".28"/><circle cx="${x}" cy="${y}" r="6" fill="${c}"/></g>`;
+  }).join('');
+}
+
+// falling snow
+{
+  const cv = $('snow'), cx = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, flakes = [];
+  const size = () => { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 140; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.6, s: 0.2 + Math.random() * 0.6, w: Math.random() * 6.28 });
+  const draw = () => {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      if (!still) { f.y += f.s * 0.0016; f.w += 0.01; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); } }
+      cx.beginPath(); cx.arc((f.x + Math.sin(f.w) * 0.01) * W, f.y * H, f.r * devicePixelRatio, 0, 6.29); cx.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  };
+  draw();
+}
+
+// ---- browser link for the UPDI core ----
+class WebSerialLink {
+  constructor(port) { this.port = port; this.buf = []; this.waiter = null; this.isOpen = false; }
+  async open(baud) {
+    await this.port.open({ baudRate: baud, dataBits: 8, stopBits: 2, parity: 'even', bufferSize: 8192, flowControl: 'none' });
+    this.isOpen = true; this.closing = false; this.buf = [];
+    this.writer = this.port.writable.getWriter();
+    this.loop = this.readLoop();
+  }
+  async readLoop() {
+    while (this.port.readable && !this.closing) {
+      this.reader = this.port.readable.getReader();
+      try { for (;;) { const { value, done } = await this.reader.read(); if (done) break; if (value) { for (const b of value) this.buf.push(b); this.wake(); } } }
+      catch (e) { if (!this.closing) log('(line glitch: ' + e.name + ')'); }
+      finally { try { this.reader.releaseLock(); } catch (e) {} }
+    }
+  }
+  wake() { const w = this.waiter; this.waiter = null; if (w) w(); }
+  async write(bytes) { await this.writer.write(new Uint8Array(bytes)); }
+  async read(n, timeout) {
+    const end = Date.now() + timeout;
+    while (this.buf.length < n) {
+      const left = end - Date.now(); if (left <= 0) break;
+      await new Promise(r => { this.waiter = r; setTimeout(r, Math.min(left, 50)); });
+    }
+    return this.buf.splice(0, Math.min(n, this.buf.length));
+  }
+  async close() {
+    if (!this.isOpen) return;
+    this.closing = true;
+    try { await this.reader?.cancel(); } catch (e) {}
+    try { await this.loop; } catch (e) {}
+    try { this.writer.releaseLock(); } catch (e) {}
+    try { await this.port.close(); } catch (e) {}
+    this.isOpen = false;
+  }
+}
+
+// ---- page state ----
+let hex = null, busy = false;
+const supported = 'serial' in navigator;
+if (!supported) { $('nobrowser').hidden = false; $('steps').style.opacity = .45; $('pickBtn').style.pointerEvents = 'none'; }
+log(supported ? 'Ready. Browser supports Web Serial.' : 'This browser has no Web Serial support.');
+
+$('pick').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    hex = parseIntelHex(await f.text());
+    $('fileName').textContent = '✓ ' + f.name;
+    $('s2').classList.add('done');
+    $('go').disabled = !supported;
+    log(`File "${f.name}": ${hex.size} bytes of program`);
+  } catch (err) {
+    hex = null; $('go').disabled = true; $('s2').classList.remove('done');
+    $('fileName').textContent = '';
+    showError("That file doesn't look like a tree update", 'Please choose the file ending in .hex that we sent you.');
+    log('File rejected: ' + err.message);
+  }
+});
+
+const STEP_TEXT = {
+  connect: ['Saying hello to your tree…', 0.05],
+  erase: ['Clearing the old light show…', 0.12],
+  write: ['Loading the new light show…', 0.12],
+  verify: ['Double-checking everything…', 0.80],
+  done: ['All done!', 1],
+};
+function setProgress(stage, frac) {
+  const [txt, base] = STEP_TEXT[stage];
+  let p = base;
+  if (stage === 'write') p = 0.12 + frac * (($('verify').checked) ? 0.68 : 0.88);
+  if (stage === 'verify') p = 0.80 + frac * 0.20;
+  $('status').hidden = false; $('status').className = 'status';
+  $('stTitle').textContent = txt; $('bar').hidden = false; $('again').hidden = true;
+  $('barFill').style.width = Math.round(p * 100) + '%';
+  if (stage === 'connect') $('status').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  $('stText').textContent = (stage === 'write' || stage === 'verify') ? Math.round(p * 100) + '% — please keep the tree plugged in.' : 'Please keep the tree plugged in.';
+}
+function showError(title, text) {
+  $('status').hidden = false; $('status').className = 'status err';
+  $('stTitle').textContent = title; $('stText').textContent = text; $('bar').hidden = true; $('again').hidden = false;
+  $('status').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function friendly(e) {
+  const k = e && e.kind, n = e && e.name;
+  if (n === 'NotFoundError') return ['No tree was picked', 'Click "Update my tree" again, choose USB Serial in the little box, then click Connect.'];
+  if (n === 'SecurityError') return ['This page is blocked from using USB here', 'Save this page to your computer and open it in Chrome or Edge, or open its web address directly.'];
+  if (n === 'InvalidStateError' || n === 'NetworkError') return ['The tree is busy', 'Another program (such as Arduino) may be using the tree. Close it, unplug the tree, plug it back in, and try again.'];
+  if (k === 'noresponse' || k === 'noecho' || k === 'noack') return ["We couldn't talk to the tree", 'Make sure the cable is pushed in firmly at both ends and try again. If it still fails, try a different USB-C cable — some cables only charge.'];
+  if (k === 'toobig' || k === 'unsupported') return ['This file is not for this tree', 'Please check you chose the right file, or ask us for a new one.'];
+  if (k === 'verify' || k === 'nvm' || k === 'progmode' || k === 'locked') return ["The update didn't finish", "Please try again. Your tree won't be harmed — it just needs the update to finish once."];
+  return ['Something went wrong', 'Unplug the tree, plug it back in, and try again. Your tree won’t be harmed.'];
+}
+
+async function pickPort() {
+  const filters = $('allPorts').checked ? [] : [{ usbVendorId: 0x1A86 }];   // 0x1A86 = WCH (CH340)
+  return navigator.serial.requestPort({ filters });
+}
+
+async function runWith(port, job) {
+  const speeds = [+$('baud').value]; if (speeds[0] !== 57600) speeds.push(57600);
+  let lastErr;
+  for (const baud of speeds) {
+    const link = new WebSerialLink(port);
+    const prog = new UpdiProgrammer(link, { baud, log });
+    try { await job(prog); await link.close(); return; }
+    catch (e) {
+      lastErr = e; log('Stopped: ' + (e.message || e));
+      await link.close();
+      if (!['noresponse', 'noecho', 'noack'].includes(e.kind)) break;
+      if (baud !== speeds[speeds.length - 1]) log('Trying again more slowly…');
+    }
+  }
+  throw lastErr;
+}
+
+$('go').addEventListener('click', async () => {
+  if (busy || !hex) return;
+  let port;
+  try { port = await pickPort(); } catch (e) { const [t, x] = friendly(e); showError(t, x); log('Port: ' + e.name + ' ' + e.message); return; }
+  busy = true; $('go').disabled = true; $('pickBtn').style.pointerEvents = 'none'; $('s1').classList.add('done');
+  const t0 = Date.now();
+  try {
+    await runWith(port, p => p.program(hex, { verify: $('verify').checked, progress: setProgress }));
+    $('status').className = 'status ok'; $('bar').hidden = true;
+    $('stTitle').textContent = 'All done! Your tree has its new light show.';
+    $('stText').textContent = 'Unplug the cable, then press the button under the tree to turn it on.';
+    $('s3').classList.add('done');
+    $('status').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    log(`Finished in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    burst();
+  } catch (e) {
+    const [t, x] = friendly(e); showError(t, x);
+  } finally { busy = false; $('go').disabled = !hex; $('pickBtn').style.pointerEvents = ''; }
+});
+$('again').addEventListener('click', () => { $('status').hidden = true; $('go').focus(); });
+
+$('info').addEventListener('click', async () => {
+  if (busy || !supported) return;
+  let port; try { port = await pickPort(); } catch (e) { log('Port: ' + e.name); return; }
+  busy = true;
+  try {
+    await runWith(port, async p => {
+      await p.connect(); await p.enterProgMode(); const d = await p.readIdentity();
+      log(`Flash ${d.flashSize} bytes at 0x${d.flashBase.toString(16)}, page ${d.pageSize} bytes`);
+      await p.leave();
+    });
+  } catch (e) { log('Chip info failed: ' + (e.message || e)); }
+  finally { busy = false; }
+});
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(logEl.textContent); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy log', 1500); }
+  catch (e) { log('Copy not allowed here - select the text instead.'); }
+});
+
+// a little burst of gold stars on success
+function burst() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = $('card').getBoundingClientRect();
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('div');
+    s.textContent = '★';
+    s.style.cssText = `position:fixed;z-index:5;pointer-events:none;color:${['#f2c14e','#c8102e','#2f8a5a','#fff'][i%4]};font-size:${14+Math.random()*18}px;left:${box.left+box.width/2}px;top:${box.top+box.height*0.75}px;transition:transform 1.3s cubic-bezier(.2,.7,.3,1),opacity 1.3s`;
+    document.body.appendChild(s);
+    requestAnimationFrame(() => { const a = Math.random() * 6.28, r = 120 + Math.random() * 220;
+      s.style.transform = `translate(${Math.cos(a)*r}px,${Math.sin(a)*r - 80}px) rotate(${Math.random()*360}deg)`; s.style.opacity = 0; });
+    setTimeout(() => s.remove(), 1400);
+  }
+}
+}
+</script>
+</body>
+</html>
