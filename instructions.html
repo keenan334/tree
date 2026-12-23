@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your light-up Christmas tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Same look as the updater: midnight night sky, cream card, evergreen and berry red, gold star. */
+:root{--night:#0b1d3a;--night2:#16335e;--pine:#1f6b45;--pine2:#2f8a5a;--berry:#c8102e;--gold:#f2c14e;
+  --card:#fffaf0;--ink:#2a2118;--soft:#6b5e4f;--line:#eadfca;--ok:#1f7a45;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;color:var(--ink);font:19px/1.6 Nunito,"Segoe UI",system-ui,sans-serif;
+  background:radial-gradient(120% 80% at 30% 100%,var(--night2),var(--night) 65%) fixed}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(16px,4vw,44px) max(4vw,14px) 60px}
+.card{background:var(--card);border-radius:22px;padding:clamp(20px,4vw,44px);box-shadow:0 24px 60px rgba(0,0,0,.4);border:3px solid #f6ead0}
+.topnav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.topnav a{font:800 15px Nunito,system-ui,sans-serif;color:var(--pine);text-decoration:none;border:2px solid var(--line);border-radius:999px;padding:6px 14px;background:#fff}
+.topnav a:hover,.topnav a:focus-visible{border-color:var(--pine2)}
+.topnav a[aria-current]{background:var(--pine);color:#fff;border-color:var(--pine)}
+h1{font:700 clamp(36px,6vw,54px)/1.05 "Mountains of Christmas",Georgia,serif;color:var(--berry);margin:0 0 10px;text-wrap:balance}
+.lead{margin:0 0 6px;font-size:20px}
+.star{color:#b8860b;font-weight:800}
+.updated{margin:0 0 4px;color:var(--soft);font-size:15px}
+h2{font-size:26px;line-height:1.25;margin:0 0 10px;color:var(--ink)}
+section{background:#fff;border:2px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);margin-top:18px}
+section.grown{border-color:#f1dca0;background:#fffdf5}
+.tag{display:inline-block;font-size:14px;font-weight:800;color:#7a5a00;background:#fcefc2;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+figure{margin:4px 0 14px;text-align:center}
+figure img{max-width:100%;height:auto;max-height:380px;border-radius:12px}
+ol,ul{margin:6px 0 10px;padding-left:1.4em}
+li{margin:6px 0}
+.check{background:#f1faf4;border:2px solid #bfe3cb;border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.warn{background:#fdf1ef;border:2px solid #f3c3bd;border-radius:12px;padding:10px 14px;margin:12px 0 0}
+.note{color:var(--soft)}
+a{color:var(--pine)}
+.done{text-align:center;font:700 clamp(30px,5vw,40px)/1.1 "Mountains of Christmas",Georgia,serif;color:var(--pine);margin:22px 0 6px}
+@media print{body{background:#fff}.card{box-shadow:none;border:0}.topnav{display:none}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main class="card">
+  <nav class="topnav" aria-label="Pages"><a href="./">Update</a><a href="instructions.html" aria-current="page">Build instructions</a></nav>
+  <h1>Build your light-up Christmas tree</h1>
+  <p class="lead">You can build this tree in 7 steps. A <b>grown-up</b> does the steps marked with a star <span class="star">★</span>.</p>
+  <p class="updated">Latest instructions, updated 22 December 2026.</p>
+
+  <section>
+    <h2>What you need</h2>
+    <figure><img src="img/parts.png" alt="The tree parts laid out: light board, front half, back half, star and base" width="1200" height="900"></figure>
+    <ul>
+      <li><b>Back half</b> of the tree</li>
+      <li><b>Front half</b> of the tree</li>
+      <li><b>Base</b> (the black cup)</li>
+      <li><b>Star</b> for the top</li>
+      <li><b>Light board</b> (the green circuit board)</li>
+      <li><span class="star">★</span> <b>A battery</b> and a <b>hot glue gun</b>, for the grown-up</li>
+    </ul>
+    <p>Put everything on a table so you can see it all.</p>
+  </section>
+
+  <section class="grown">
+    <h2>Step 1 <span class="star">★</span> Grown-up: add the battery</h2>
+    <figure><img src="img/battery.png" alt="The back of the light board with the silver battery stuck in the middle" loading="lazy"></figure>
+    <p>The grown-up sticks the battery on the back of the board, inside the white box drawn there. Then they plug its little white plug into the socket next to it.</p>
+    <p class="check"><b>Grown-up check:</b> the red wire goes to the <b>+</b> mark.</p>
+  </section>
+
+  <section>
+    <h2>Step 2: Put the board in the back half</h2>
+    <figure><img src="img/board-in.png" alt="The light board being lowered into the back half, which lies flat with its inside facing up" loading="lazy"></figure>
+    <ol>
+      <li>Lay the <b>back half</b> flat, with the inside facing up.</li>
+      <li>Turn the board so the <b>battery faces down</b> into the back half.</li>
+      <li>Lay the board in gently. Its edges fit into the little shelf all the way around.</li>
+    </ol>
+    <p>The board should lie flat. Don't push hard.</p>
+  </section>
+
+  <section>
+    <h2>Step 3: Put the front half on top</h2>
+    <figure><img src="img/front-on.png" alt="The front half being pressed down onto the board and back half" loading="lazy"></figure>
+    <ol>
+      <li>Hold the <b>front half</b> over the board, with the tree shapes lined up.</li>
+      <li>Press it down all the way around, like closing a box.</li>
+      <li>Squeeze the two halves together. They should meet with no gap.</li>
+    </ol>
+    <p>Now it looks like a tree!</p>
+  </section>
+
+  <section>
+    <h2>Step 4: Push the base on</h2>
+    <figure><img src="img/base-on.png" alt="The black base being pushed up onto the bottom of the tree" loading="lazy"></figure>
+    <ol>
+      <li>Hold the tree upright, holding the two halves together.</li>
+      <li>Turn the <b>base</b> so its 4 little holes line up with the 4 little holes near the bottom of the tree.</li>
+      <li>Look under the base. The <b>square hole</b> and the <b>bendy button tab</b> go right under the plug socket at the bottom of the board.</li>
+      <li>Push the base up onto the bottom of the tree until it stops.</li>
+    </ol>
+    <p>It should slide on easily. If it won't go, turn it a little and try again.</p>
+  </section>
+
+  <section class="grown">
+    <h2>Step 5 <span class="star">★</span> Grown-up: test the lights, then glue the base on</h2>
+    <p>The grown-up glues the base on. <b>Glue makes it permanent</b>, so test the lights first.</p>
+    <ol>
+      <li>Press the bendy tab under the base once. Check that the lights come on, then hold it down for 1 second to turn them off.</li>
+      <li>Pull the base back off the tree.</li>
+      <li>Run a thin line of hot glue around the inside wall of the base, near its top edge. <b>Keep the glue away from the square USB hole and the bendy tab.</b></li>
+      <li>Push the base straight back on, lined up the same way as in Step 4. Hold it still while you count slowly to 30.</li>
+      <li>Once it has cooled, peel off any glue that squeezed out.</li>
+    </ol>
+    <p class="check"><b>Grown-up check:</b> press the tab again. The lights should still come on, and a USB-C cable should still plug in.</p>
+  </section>
+
+  <section class="grown">
+    <h2>Step 6 <span class="star">★</span> Grown-up: glue on the star</h2>
+    <figure><img src="img/star.png" alt="The gold star being lowered onto the top of the tree" loading="lazy"></figure>
+    <ol>
+      <li>The grown-up puts <b>a thin ring</b> of hot glue around the inside of the star's cup.</li>
+      <li>Push the star straight down over the top of the tree.</li>
+      <li>Hold it still while you count slowly to 30.</li>
+    </ol>
+    <p class="warn"><b>Hot glue is very hot!</b> Only the grown-up touches the glue gun.</p>
+  </section>
+
+  <section>
+    <h2>Step 7: Turn it on!</h2>
+    <figure><img src="img/underside.png" alt="Underside of the base, showing the USB-C hole and the bendy power button tab" loading="lazy"></figure>
+    <ol>
+      <li>Stand the tree up.</li>
+      <li>Find the bendy tab under the base and <b>press it once</b>.</li>
+      <li>The lights come on!</li>
+    </ol>
+    <p><b>Press again</b> to see a different light show. <b>Hold it down for 1 second</b> to turn the tree off.</p>
+    <p class="done">You did it. Merry Christmas!</p>
+    <figure><img src="img/done.png" alt="The finished tree with its gold star on top" loading="lazy"></figure>
+  </section>
+
+  <section class="grown">
+    <h2>Charging <span class="tag">★ Grown-up</span></h2>
+    <ul>
+      <li>Plug a USB-C cable into the hole under the base. Any phone charger works.</li>
+      <li>The small red light inside comes on while the battery charges and goes off when it's full, in about 2 hours.</li>
+      <li>Leave the tree switched off while it charges, so the red light can tell you when it's done.</li>
+    </ul>
+  </section>
+
+  <section class="grown">
+    <h2>Getting new light shows <span class="tag">★ Grown-up</span></h2>
+    <p>You can load a new light show onto your tree with a computer or an Android phone and a USB-C cable.</p>
+    <ol>
+      <li>Plug the tree into the computer or phone. The USB-C hole is under the base, next to the button. For a phone, use a USB-C to USB-C cable.</li>
+      <li>Open the <a href="./">Update</a> page in <b>Google Chrome</b> or <b>Microsoft Edge</b> on a computer, or <b>Chrome</b> on an Android phone.</li>
+      <li>Follow the 3 steps on the page. You'll need the update file we send you, which ends in <b>.hex</b>.</li>
+    </ol>
+    <p class="note">It takes about a minute, and the page tells you when it's done. iPhones and iPads can't update the tree.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>
