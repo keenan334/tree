@@ -256,7 +256,9 @@ class UpdiProgrammer {
     await this.send([UPDI.SYNC, UPDI.STS | UPDI.ADDR16 | UPDI.DATA8, a & 0xFF, (a >> 8) & 0xFF]); await this.ack('STS address');
     await this.send([v & 0xFF]); await this.ack('STS data');
   }
-  async stPtr(a) { await this.send([UPDI.SYNC, UPDI.ST | UPDI.PTR_ADDRESS | UPDI.ADDR16, a & 0xFF, (a >> 8) & 0xFF]); await this.ack('ST ptr'); }
+  // ST to the pointer register: bits 3:2 = 10 (pointer), bits 1:0 = size of the pointer value (01 = 16-bit word).
+  // (ADDR16 is the address-size field of LDS/STS - bits 3:2 - and must not be used here.)
+  async stPtr(a) { await this.send([UPDI.SYNC, UPDI.ST | UPDI.PTR_ADDRESS | UPDI.DATA16, a & 0xFF, (a >> 8) & 0xFF]); await this.ack('ST ptr'); }
   async repeat(n) { if (n < 1 || n > 256) throw new Error('repeat range'); await this.send([UPDI.SYNC, UPDI.REPEAT, (n - 1) & 0xFF]); }
   async ldPtrInc(n) { if (n > 1) await this.repeat(n); await this.send([UPDI.SYNC, UPDI.LD | UPDI.PTR_INC | UPDI.DATA8]); return this.receive(n, 500 + n * 2); }
   async key(str) {
